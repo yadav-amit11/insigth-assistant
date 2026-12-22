@@ -9,16 +9,13 @@ def result():
     truth = json.loads((DATA / "answer_sheet.json").read_text())
     return build_summary(tables, as_of), truth
 
-
 def test_finds_attrition_spike(result):
     summary, truth = result
     assert truth["1_attrition_spike"]["team"] in summary["measures"]["attrition"]["flagged_teams"]
 
-
 def test_finds_expiring_purchase_orders(result):
     summary, truth = result
     assert summary["measures"]["purchase_orders"]["expiring_in_30_days_not_renewed"] == truth["2_pos_expiring_not_renewed"]
-
 
 def test_finds_slow_onboarding_location(result):
     summary, truth = result

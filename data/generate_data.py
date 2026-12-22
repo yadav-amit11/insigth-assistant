@@ -1,6 +1,4 @@
 """Generate synthetic workforce-operations data with 5 planted problems.
-
-Run from the project root:  python data/generate_data.py
 Writes 4 CSV files and answer_sheet.json into the data/ folder.
 """
 import json

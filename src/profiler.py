@@ -1,6 +1,5 @@
-"""Phase 2: data quality checks and statistics.
+"""data quality checks and statistics.
 Python calculates everything here; the LLM only explains the result later.
-Try it:  python -m src.profiler
 """
 import json
 from datetime import date
