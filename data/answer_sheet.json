@@ -1,0 +1,37 @@
+{
+  "as_of_date": "2026-12-22",
+  "1_attrition_spike": {
+    "team": "Platform",
+    "window": [
+      "2026-08-24",
+      "2026-10-23"
+    ],
+    "exits_in_window_by_team": {
+      "Platform": 62,
+      "Testing": 13,
+      "Analytics": 9,
+      "Delivery": 9,
+      "Cloud": 8,
+      "Cybersecurity": 5
+    }
+  },
+  "2_pos_expiring_not_renewed": 25,
+  "3_avg_onboarding_days_by_location": {
+    "Bengaluru": 10.0,
+    "Chennai": 10.4,
+    "Gurugram": 10.3,
+    "Hyderabad": 10.5,
+    "Mumbai": 10.4,
+    "Pune": 32.0
+  },
+  "4_open_over_60_days_by_team": {
+    "Analytics": 45,
+    "Cloud": 2,
+    "Delivery": 2,
+    "Testing": 1
+  },
+  "5_data_quality": {
+    "duplicate_employee_rows": 40,
+    "missing_location": 100
+  }
+}
