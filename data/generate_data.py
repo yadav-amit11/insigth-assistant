@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SEED = 42
+SEED = 42  #to generate same random nos. 
 AS_OF = pd.Timestamp(date.today())
 OUT = Path(__file__).parent
 rng = np.random.default_rng(SEED)
@@ -20,7 +20,6 @@ SPIKE_TEAM, SLOW_LOCATION, STALLED_TEAM = "Platform", "Pune", "Analytics"
 
 
 def rand_dates(start, end, n):
-    """n random dates between start and end (Timestamps)."""
     span = (end - start).days
     return start + pd.to_timedelta(rng.integers(0, span + 1, n), unit="D")
 
@@ -29,7 +28,7 @@ def days(n):
     return pd.to_timedelta(n, unit="D")
 
 
-# ---------------- employees ----------------
+# ---------------- employee table ----------------
 n_emp = 3000
 emp = pd.DataFrame({
     "emp_id": [f"E{i:05d}" for i in range(1, n_emp + 1)],
@@ -54,7 +53,8 @@ win_start, win_end = AS_OF - days(120), AS_OF - days(60)
 pool = emp[(emp.team == SPIKE_TEAM) & emp.exit_date.isna() & (emp.join_date < win_start - days(120))]
 chosen = pool.sample(min(55, len(pool)), random_state=SEED).index
 emp.loc[chosen, "exit_date"] = rand_dates(win_start, win_end, len(chosen))
-emp.loc[chosen, "exit_reason"] = rng.choice(["Better offer", "Compensation"], len(chosen))
+emp.loc[chosen, "exit_reason"] = rng.choice(["Better offer", "Compensation"], len(chosen))  
+ 
 
 clean_emp = emp.copy()  # used for onboarding before data-quality problems are added
 
